@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in — Marvellous Portal</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="aurora"><span></span><span></span><span></span></div>
+
+  <div class="auth-wrap">
+    <div class="glass auth-grid" id="card">
+      <div class="auth-side">
+        <a href="/" class="logo" style="margin-bottom:28px;position:relative;z-index:1"><i style="background:rgba(255,255,255,.25)">M</i> Marvellous</a>
+        <h2>Welcome to your learning command center</h2>
+        <p>Manage students, courses and progress from one beautiful dashboard.</p>
+        <ul>
+          <li>✅ Secure session login</li>
+          <li>✅ Real-time dashboard stats</li>
+          <li>✅ Light &amp; dark themes</li>
+        </ul>
+      </div>
+
+      <div class="auth-form">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+          <a href="/" style="color:var(--muted);font-size:.88rem">← Home</a>
+          <button class="icon-btn theme-btn" aria-label="Toggle theme">🌙</button>
+        </div>
+
+        <div class="tabs">
+          <button id="tabLogin" class="active" type="button">Sign in</button>
+          <button id="tabReg" type="button">Create account</button>
+        </div>
+
+        <form id="loginForm" class="form-panel" novalidate>
+          <h3>Welcome back 👋</h3>
+          <p class="hint">Enter your details to access the portal.</p>
+          <div class="field"><label for="lEmail">EMAIL</label><input class="input" id="lEmail" type="email" placeholder="you@example.com" autocomplete="username" required></div>
+          <div class="field"><label for="lPw">PASSWORD</label>
+            <div class="pw-wrap"><input class="input" id="lPw" type="password" placeholder="••••••••" autocomplete="current-password" required>
+              <button type="button" class="eye" aria-label="Show password">👁️</button></div>
+          </div>
+          <button class="btn" style="width:100%" id="lBtn">Sign in →</button>
+          <div class="demo-box">Demo account<br><b>admin@marvellous.com</b> / <b>admin123</b>
+            <button type="button" class="btn ghost sm" id="fill" style="margin-left:6px">Autofill</button></div>
+        </form>
+
+        <form id="regForm" class="form-panel" style="display:none" novalidate>
+          <h3>Create your account ✨</h3>
+          <p class="hint">It takes less than a minute.</p>
+          <div class="field"><label for="rName">FULL NAME</label><input class="input" id="rName" placeholder="Your name" autocomplete="name" required></div>
+          <div class="field"><label for="rEmail">EMAIL</label><input class="input" id="rEmail" type="email" placeholder="you@example.com" autocomplete="username" required></div>
+          <div class="field"><label for="rPw">PASSWORD (min 6 characters)</label>
+            <div class="pw-wrap"><input class="input" id="rPw" type="password" placeholder="••••••••" autocomplete="new-password" required>
+              <button type="button" class="eye" aria-label="Show password">👁️</button></div>
+          </div>
+          <button class="btn" style="width:100%" id="rBtn">Create account →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script>
+    // already logged in? skip straight to the app
+    api('/api/auth/me').then(() => (location.href = '/app.html')).catch(() => {});
+
+    const $ = id => document.getElementById(id);
+    function showTab(login) {
+      $('loginForm').style.display = login ? '' : 'none';
+      $('regForm').style.display = login ? 'none' : '';
+      $('tabLogin').classList.toggle('active', login);
+      $('tabReg').classList.toggle('active', !login);
+    }
+    $('tabLogin').onclick = () => showTab(true);
+    $('tabReg').onclick = () => showTab(false);
+    document.querySelectorAll('.eye').forEach(b => b.onclick = () => {
+      const i = b.previousElementSibling; i.type = i.type === 'password' ? 'text' : 'password';
+    });
+    $('fill').onclick = () => { $('lEmail').value = 'admin@marvellous.com'; $('lPw').value = 'admin123'; };
+
+    function fail(msg) {
+      toast(msg, 'error');
+      const c = $('card'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+    }
+    async function submit(btn, url, body) {
+      const label = btn.textContent; btn.disabled = true; btn.textContent = 'Please wait…';
+      try {
+        await api(url, 'POST', body);
+        toast('Success! Redirecting…', 'success');
+        setTimeout(() => (location.href = '/app.html'), 500);
+      } catch (e) { fail(e.message); btn.disabled = false; btn.textContent = label; }
+    }
+    $('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!$('lEmail').value.trim() || !$('lPw').value) return fail('Enter your email and password');
+      submit($('lBtn'), '/api/auth/login', { email: $('lEmail').value, password: $('lPw').value });
+    });
+    $('regForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!$('rName').value.trim() || !$('rEmail').value.trim()) return fail('Fill in your name and email');
+      if ($('rPw').value.length < 6) return fail('Password must be at least 6 characters');
+      submit($('rBtn'), '/api/auth/register', { fullName: $('rName').value, email: $('rEmail').value, password: $('rPw').value });
+    });
+  </script>
+</body>
+</html>

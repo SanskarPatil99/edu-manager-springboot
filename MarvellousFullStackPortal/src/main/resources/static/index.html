@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marvellous Portal — Learn. Manage. Grow.</title>
+  <meta name="description" content="Marvellous Full Stack Portal: manage students, courses and enrollments in one beautiful place.">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="aurora"><span></span><span></span><span></span></div>
+
+  <nav class="nav">
+    <a href="/" class="logo"><i>M</i> Marvellous</a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#numbers">Numbers</a>
+      <button class="icon-btn theme-btn" aria-label="Toggle theme">🌙</button>
+      <a href="/login.html" class="btn sm">Sign in →</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="pill glass"><b></b> Full Stack Portal · Spring Boot + REST</div>
+      <h1>Run your institute <br>with <span class="grad-text typed" id="typed"></span></h1>
+      <p class="lead">Students, courses, enrollments and announcements — managed in one fast, beautiful dashboard backed by a secure Spring Boot API.</p>
+      <div class="hero-cta">
+        <a href="/login.html" class="btn">Open the portal 🚀</a>
+        <a href="#features" class="btn ghost">See features</a>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="glass float-card fc1">
+        <h4>Active students</h4>
+        <div class="big grad-text">1,248</div>
+        <div class="mini-bar"><i style="--w:82%"></i></div>
+      </div>
+      <div class="glass float-card fc2">
+        <h4>Course completion</h4>
+        <div class="big">📈 76%</div>
+        <div class="mini-bar"><i style="--w:76%"></i></div>
+      </div>
+      <div class="glass float-card fc3">
+        <h4>Latest enrollment</h4>
+        <div style="font-weight:700">Diya joined <span class="grad-text">Spring Boot Full Stack</span> 🌱</div>
+        <div class="mini-bar"><i style="--w:45%"></i></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="features">
+    <h2 class="reveal">Everything you need, <span class="grad-text">nothing you don't</span></h2>
+    <p class="sub reveal">A clean workflow from adding a student to tracking their progress.</p>
+    <div class="features">
+      <div class="glass feature reveal"><div class="ico">🎓</div><h3>Student management</h3><p>Add, edit, search and remove students with instant validation and duplicate protection.</p></div>
+      <div class="glass feature reveal"><div class="ico">📚</div><h3>Course catalog</h3><p>Beautiful course cards with instructor, level, duration and fee — and live enrollment counts.</p></div>
+      <div class="glass feature reveal"><div class="ico">📊</div><h3>Progress tracking</h3><p>Enroll students and update their progress with a slider. See completion across the institute.</p></div>
+      <div class="glass feature reveal"><div class="ico">📣</div><h3>Notice board</h3><p>Publish announcements that show up on every dashboard the moment you post them.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="numbers">
+    <div class="glass stats-band reveal">
+      <div><div class="num grad-text" data-count="5000" data-suffix="+">0</div><div class="lbl">Learners trained</div></div>
+      <div><div class="num grad-text" data-count="40" data-suffix="+">0</div><div class="lbl">Courses delivered</div></div>
+      <div><div class="num grad-text" data-count="95" data-suffix="%">0</div><div class="lbl">Satisfaction rate</div></div>
+      <div><div class="num grad-text" data-count="24" data-suffix="/7">0</div><div class="lbl">Portal access</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="glass cta reveal">
+      <h2>Ready to <span class="grad-text">get started?</span></h2>
+      <p class="sub">Sign in with the demo account and explore the full portal in seconds.</p>
+      <a href="/login.html" class="btn">Go to login →</a>
+    </div>
+  </section>
+
+  <footer class="foot">© <span id="yr"></span> Marvellous Full Stack Portal · Built with Spring Boot, JPA &amp; vanilla JS</footer>
+
+  <script src="/js/common.js"></script>
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    // typing effect
+    const words = ['clarity', 'confidence', 'style', 'speed'];
+    const el = document.getElementById('typed');
+    let w = 0, c = 0, del = false;
+    (function type() {
+      const word = words[w];
+      el.textContent = word.slice(0, c);
+      if (!del && c === word.length) { del = true; return setTimeout(type, 1400); }
+      if (del && c === 0) { del = false; w = (w + 1) % words.length; }
+      c += del ? -1 : 1;
+      setTimeout(type, del ? 60 : 110);
+    })();
+  </script>
+</body>
+</html>

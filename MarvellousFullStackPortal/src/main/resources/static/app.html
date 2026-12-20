@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — Marvellous Portal</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="aurora"><span></span><span></span><span></span></div>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a href="/" class="logo"><i>M</i> Marvellous</a>
+      <nav class="menu" id="menu">
+        <button data-page="dashboard" class="active"><span class="em">🏠</span> Dashboard</button>
+        <button data-page="students"><span class="em">🎓</span> Students</button>
+        <button data-page="courses"><span class="em">📚</span> Courses</button>
+        <button data-page="enrollments"><span class="em">🧾</span> Enrollments</button>
+        <button data-page="announcements"><span class="em">📣</span> Notice board</button>
+      </nav>
+      <div class="user-box">
+        <div class="avatar" id="avatar">A</div>
+        <div style="min-width:0"><div class="nm" id="uName">Admin</div><div class="rl" id="uRole">ADMIN</div></div>
+        <button class="icon-btn" id="logout" title="Log out" style="margin-left:auto;width:34px;height:34px">⎋</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div style="display:flex;gap:14px;align-items:center">
+          <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu" style="place-items:center">☰</button>
+          <div><h1 id="pageTitle">Dashboard</h1><div class="sub" id="pageSub"></div></div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn theme-btn" aria-label="Toggle theme">🌙</button>
+          <button class="btn" id="primaryAction" style="display:none"></button>
+        </div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+        <div class="grid-stats">
+          <div class="glass stat"><div class="em">🎓</div><div class="val" id="sStudents">0</div><div class="lbl">Total students</div></div>
+          <div class="glass stat"><div class="em">📚</div><div class="val" id="sCourses">0</div><div class="lbl">Courses offered</div></div>
+          <div class="glass stat"><div class="em">🧾</div><div class="val" id="sEnroll">0</div><div class="lbl">Enrollments</div></div>
+          <div class="glass stat"><div class="em">💰</div><div class="val" id="sRevenue">₹0</div><div class="lbl">Total revenue</div></div>
+        </div>
+        <div class="two-col">
+          <div class="glass card">
+            <h3>Enrollments per course <span class="badge info" id="avgBadge">avg progress 0%</span></h3>
+            <div class="bars" id="bars"></div>
+          </div>
+          <div class="glass card">
+            <h3>Latest announcements</h3>
+            <div class="ann-list" id="dashAnn"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDENTS -->
+      <section class="page" id="page-students">
+        <div class="toolbar"><input class="input" id="studentSearch" placeholder="🔍  Search by name, email or city…"></div>
+        <div class="glass table-wrap"><table>
+          <thead><tr><th>Student</th><th>Phone</th><th>City</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="studentBody"></tbody>
+        </table></div>
+      </section>
+
+      <!-- COURSES -->
+      <section class="page" id="page-courses">
+        <div class="toolbar"><input class="input" id="courseSearch" placeholder="🔍  Search courses…"></div>
+        <div class="course-grid" id="courseGrid"></div>
+      </section>
+
+      <!-- ENROLLMENTS -->
+      <section class="page" id="page-enrollments">
+        <form class="glass enroll-form" id="enrollForm">
+          <div class="field"><label>STUDENT</label><select class="input" id="enStudent"></select></div>
+          <div class="field"><label>COURSE</label><select class="input" id="enCourse"></select></div>
+          <button class="btn">＋ Enroll</button>
+        </form>
+        <div class="glass table-wrap"><table>
+          <thead><tr><th>Student</th><th>Course</th><th>Enrolled</th><th>Progress</th><th>Actions</th></tr></thead>
+          <tbody id="enrollBody"></tbody>
+        </table></div>
+      </section>
+
+      <!-- ANNOUNCEMENTS -->
+      <section class="page" id="page-announcements">
+        <div class="glass card"><div class="ann-list" id="annList"></div></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- reusable modal -->
+  <div class="overlay" id="overlay">
+    <div class="glass modal" id="modal" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
